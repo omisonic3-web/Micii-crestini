@@ -114,6 +114,28 @@ body.mode-little .mascot-face{animation:gentleBob 2.8s ease-in-out infinite}
 </style>
 </head>
 <body>
+<div class="mode-overlay" id="mode-picker" role="dialog" aria-modal="true" aria-labelledby="mode-title">
+ <div class="mode-dialog">
+  <div class="mode-eyebrow">BINE AI VENIT LA MICUL CREȘTIN ORTODOX</div>
+  <h2 id="mode-title">Cum vrei să descoperim împreună?</h2>
+  <p>Alege felul în care îți place să înveți. Poți schimba alegerea oricând.</p>
+  <div class="mode-options">
+   <button class="mode-option little" type="button" onclick="setAgeMode('little')">
+    <span class="mode-emoji" aria-hidden="true">🧸🌈</span>
+    <strong>Descopăr</strong><span>4–7 ani</span>
+    <small>Imagini vesele, explicații simple, povești și pași ușor de urmat.</small>
+    <b>Aleg acest mod →</b>
+   </button>
+   <button class="mode-option big" type="button" onclick="setAgeMode('big')">
+    <span class="mode-emoji" aria-hidden="true">📖⭐</span>
+    <strong>Explorez</strong><span>8–12 ani</span>
+    <small>Informații mai bogate, provocări, jocuri și întrebări interesante.</small>
+    <b>Aleg acest mod →</b>
+   </button>
+  </div>
+  <p class="mode-footnote">Preferința se păstrează pe acest dispozitiv.</p>
+ </div>
+</div>
 <header>
 <h1>☦️ Micul Creștin Ortodox</h1>
 <p>Rugăciuni, povești biblice, sfinți, colinde și jocuri pentru copii</p>
