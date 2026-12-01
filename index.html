@@ -45,6 +45,39 @@ h2,h3{color:var(--blue);font-family:Georgia,serif}.warm{background:var(--warm);p
 @media(max-width:520px){.audio-widget{top:4px;width:calc(100% - 18px);gap:10px;padding:11px;border-radius:16px}.player-art{width:43px;height:43px;flex-basis:43px;font-size:26px;border-radius:13px}.player-kicker{font-size:.55rem}#audio-title{font-size:.82rem}.player-heading{align-items:flex-start}#audio-status{font-size:.62rem}.player-volume input{width:54px}.player-format{display:none}}
 @media(prefers-reduced-motion:no-preference){.player-play{transition:transform .18s ease,box-shadow .18s ease}.player-play:active{transform:scale(.92)}}
 
+
+/* Doua experiente adaptate varstei */
+.mode-overlay{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:18px;background:#10243bdc;backdrop-filter:blur(9px)}
+.mode-overlay.open{display:grid}.mode-dialog{width:min(760px,100%);padding:clamp(20px,4vw,34px);border-radius:26px;background:#fffaf0;color:#292b35;box-shadow:0 24px 80px #06142670;text-align:center}
+.mode-eyebrow{font-size:.72rem;letter-spacing:.18em;font-weight:900;color:#98702d}.mode-dialog h2{margin:8px 0;color:#183f65}.mode-dialog>p{color:#626b78}
+.mode-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.mode-option{display:flex;flex-direction:column;align-items:center;gap:7px;min-height:230px;padding:20px;border:2px solid #e8dfd0;border-radius:20px;background:#fff;text-align:center;color:#243247;white-space:normal}
+.mode-option.little{background:linear-gradient(145deg,#fff1ce,#fce0ef);border-color:#f0c4d2}.mode-option.big{background:linear-gradient(145deg,#e8f2ff,#e6e9fa);border-color:#bfd2eb}
+.mode-emoji{font-size:2.6rem}.mode-option strong{font: bold 1.45rem Georgia,serif}.mode-option>span:not(.mode-emoji){font-weight:800;color:#8a6325}.mode-option small{font-size:.88rem;line-height:1.45;color:#586171}.mode-option b{margin-top:auto;color:#1b527e}.mode-footnote{font-size:.78rem!important}
+body.mode-little{--bg:#fff8ed;--surface:#fff;--warm:#fff0d8;--blue:#8b55a2;--gold:#ed9d52;--border:#f0d9c4;--text:#44334a;--muted:#76677b;font-size:18px}
+body.mode-little header{background:linear-gradient(125deg,#7654a6,#df8b9c 60%,#efa85f);border-color:#ffd88c}
+body.mode-little h1{font-size:clamp(1.7rem,5vw,2.4rem)}
+body.mode-little .card{border-radius:23px;border:2px solid #f2dfd0;box-shadow:0 7px 20px #9a668018}
+body.mode-little .nav button{border-radius:18px;background:#fff0d8;border:2px solid #f0d9c4;color:#543d61}
+body.mode-little .nav button.active{background:#8054a0;color:white;border-color:#8054a0}
+body.mode-little .warm{border-left-width:7px;border-radius:16px}
+body.mode-little button{border-radius:16px;padding:12px 16px}
+body.mode-little .window-guide{background:linear-gradient(120deg,#fff0cf,#fce6f1);border:2px solid #efcfb6;border-radius:22px}
+body.mode-little .window-guide .guide-symbol{background:#fff;border-radius:18px}
+body.mode-big{--bg:#f3f6fb;--surface:#fff;--warm:#edf3fa;--blue:#204e78;--gold:#c89a50;--border:#d9e3ef;--text:#202e40;--muted:#65758a}
+body.mode-big header{background:linear-gradient(120deg,#142c46,#27577c);border-color:#c89a50}
+body.mode-big .card{border-radius:14px;box-shadow:0 8px 26px #1a38500c}
+body.mode-big .nav button{border-radius:10px}
+body.mode-big .window-guide{background:linear-gradient(110deg,#eaf2fb,#f7f3e9);border:1px solid #d5e1ef;border-radius:14px}
+.window-guide{display:flex;align-items:center;gap:14px;padding:15px 17px;margin:0 0 16px;color:var(--text)}
+.guide-symbol{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;font-size:2rem}
+.window-guide h3{margin:0 0 3px}.window-guide p{margin:0;color:var(--muted);font-size:.92rem}.guide-say{margin-top:7px!important;font-size:.82rem!important}
+.cross-visual{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.cross-visual div{display:grid;place-items:center;gap:5px;text-align:center;padding:13px 7px;border-radius:16px;background:linear-gradient(160deg,#fff8e9,#f2e9fa);border:1px solid #e6d9eb}
+.cross-visual b{font-size:1.8rem}.cross-visual span{font-size:.78rem;font-weight:800}
+body.mode-little .cross-visual div{border-radius:20px;min-height:112px}.cross-visual .arrow{color:#8b55a2;font-size:1.2rem}
+@media(max-width:560px){.mode-options{grid-template-columns:1fr}.mode-option{min-height:190px}.window-guide{align-items:flex-start;padding:12px}.guide-symbol{width:46px;height:46px;flex-basis:46px;font-size:1.7rem}.cross-visual{grid-template-columns:repeat(2,1fr)}}
+
 </style>
 </head>
 <body>
@@ -52,7 +85,7 @@ h2,h3{color:var(--blue);font-family:Georgia,serif}.warm{background:var(--warm);p
 <h1>☦️ Micul Creștin Ortodox</h1>
 <p>Rugăciuni, povești biblice, sfinți, colinde și jocuri pentru copii</p>
 <div class="controls no-print">
-<button onclick="toggleNight()">🌙 Mod liniștit</button><button onclick="font(-.05)">A-</button><button onclick="font(0)">A</button><button onclick="font(.18)">A+</button><button onclick="print()">🖨️ Printează fișa</button>
+<button onclick="toggleNight()">🌙 Mod liniștit</button><button onclick="font(-.05)">A-</button><button onclick="font(0)">A</button><button onclick="font(.18)">A+</button><button onclick="print()">🖨️ Printează fișa</button><button onclick="openModePicker()">🎨 Schimbă modul</button>
 </div>
 </header>
 <section class="audio-widget no-print" id="audio-widget" aria-label="Player audio">
@@ -70,7 +103,7 @@ h2,h3{color:var(--blue);font-family:Georgia,serif}.warm{background:var(--warm);p
 <div class="card"><h3>🌟 Marile sărbători ortodoxe</h3><div class="grid"><div class="warm"><b>🎄 25 Decembrie — Nașterea Domnului</b><br>Pruncul Iisus Se naște în peștera din Betleem.</div><div class="warm"><b>💧 6 Ianuarie — Botezul Domnului</b><br>Domnul Iisus este botezat în râul Iordan.</div><div class="warm"><b>🌿 Duminica Floriilor</b><br>Intrarea Domnului în Ierusalim.</div><div class="warm"><b>🌅 Învierea Domnului</b><br>Cea mai mare sărbătoare a luminii și bucuriei.</div></div></div>
 </section>
 <section id="ghid" class="section">
-<div class="card"><h2>✝️ Cum facem Semnul Sfintei Cruci</h2><p>Împreunăm primele trei degete de la mâna dreaptă și strângem celelalte două în palmă.</p><div class="grid" id="cross"><div class="warm">1. La frunte<br>„În numele Tatălui”</div><div class="warm">2. La piept<br>„și al Fiului”</div><div class="warm">3. Umărul drept<br>„și al Sfântului”</div><div class="warm">4. Umărul stâng<br>„Duh. Amin!”</div></div><button class="primary" onclick="playFile('audio/ghid-rugaciune/instructiuni-semnul-crucii.mp3','Împreunează primele trei degete. La frunte: În numele Tatălui. La piept: și al Fiului. La umărul drept: și al Sfântului. La umărul stâng: Duh. Amin!')">▶️ Ascultă pașii</button></div>
+<div class="card"><h2>✝️ Cum facem Semnul Sfintei Cruci</h2><p>Împreunăm primele trei degete de la mâna dreaptă și strângem celelalte două în palmă.</p><div class="cross-visual" id="cross"><div><b>👆</b><span>1 · FRUNTE</span><small>În numele Tatălui</small></div><div><b>💗</b><span>2 · PIEPT</span><small>și al Fiului</small></div><div><b>👉</b><span>3 · UMĂRUL DREPT</span><small>și al Sfântului</small></div><div><b>👈</b><span>4 · UMĂRUL STÂNG</span><small>Duh. Amin!</small></div></div><button class="primary" onclick="playFile('audio/ghid-rugaciune/instructiuni-semnul-crucii.mp3','Împreunează primele trei degete. La frunte: În numele Tatălui. La piept: și al Fiului. La umărul drept: și al Sfântului. La umărul stâng: Duh. Amin!')">▶️ Ascultă pașii</button></div>
 <div class="card"><h3>🎧 Exemple audio de rugăciune</h3>
 <p>Ascultă exemple de rugăciuni rostite cu propriile cuvinte.</p>
 <div class="controls" style="justify-content:flex-start">
@@ -128,6 +161,31 @@ audioProgress.addEventListener('input',()=>{if(audioPlayer.duration)audioPlayer.
 audioVolume.addEventListener('input',()=>audioPlayer.volume=Number(audioVolume.value));audioPlayer.volume=.85;
 ['timeupdate','loadedmetadata','play','pause'].forEach(event=>audioPlayer.addEventListener(event,syncAudioWidget));
 let quizScore=0,answered=new Set(),flipped=[];
+
+const pageGuides={
+ acasa:['🏠','Bun venit!','Aici găsești calendarul, sărbătorile și gândul bun al zilei. Alege o secțiune din meniu ca să începi.','Aceasta este pagina principală. De aici poți merge la rugăciuni, povești, jocuri și celelalte activități.'],
+ ghid:['✝️','Învățăm pas cu pas','Aici descoperi cum ne rugăm, cum facem Semnul Sfintei Cruci și cum putem vorbi cu Dumnezeu.','Privește imaginile în ordine. Ele îți arată unde așezăm mâna când facem Semnul Sfintei Cruci.'],
+ rugaciuni:['🙏','Colțul rugăciunilor','Alege o rugăciune. O poți citi singur sau poți apăsa butonul Ascultă.','Fiecare card conține o rugăciune. Apasă Ascultă pentru înregistrarea audio.'],
+ povesti:['📖','Povești din Biblie și despre sfinți','Aici găsești întâmplări despre Dumnezeu, Iisus Hristos și sfinții care ne sunt modele.','Alege o poveste, citește-o sau ascult-o. Gândește-te ce învățătură poți lua din ea.'],
+ biserica:['⛪','Descoperim biserica','Află ce înseamnă icoanele, candela, altarul și clopotul. Poți asculta și un ghid audio.','Această pagină explică obiecte și locuri din biserică. Apasă Ascultă ghidul pentru explicația audio.'],
+ colinde:['🎵','Colinde și cântări','Alege o cântare și ascult-o. Descoperă bucuria sărbătorilor și a Învierii.','Fiecare card reprezintă o înregistrare. Apasă butonul pentru a porni sau opri ascultarea din player.'],
+ jocuri:['🎮','Ne jucăm și învățăm','Răspunde la întrebări și găsește perechile de simboluri. Fiecare încercare te ajută să înveți.','Quiz-ul verifică ce ai reținut. Jocul de memorie te provoacă să găsești perechile de simboluri.'],
+ fapte:['⭐','Coșulețul faptelor bune','Bifează lucrurile bune pe care le-ai făcut astăzi. Fiecare faptă adaugă o steluță.','Bifează doar faptele pe care chiar le-ai făcut. Progresul zilei se păstrează în browserul acestui dispozitiv.']
+};
+function renderWindowGuide(page){
+ const section=document.getElementById(page);if(!section)return;
+ let guide=section.querySelector('.window-guide');
+ if(!guide){guide=document.createElement('aside');guide.className='window-guide';section.insertBefore(guide,section.firstChild)}
+ const data=pageGuides[page];const little=document.body.classList.contains('mode-little');
+ guide.innerHTML='<div class="guide-symbol">'+data[0]+'</div><div><h3>'+(little?'Ce descoperim aici?':data[1])+'</h3><p>'+(little?data[2]:data[3])+'</p>'+(little?'<p class="guide-say">💡 '+data[1]+'</p>':'')+'</div>';
+}
+function setAgeMode(mode){
+ document.body.classList.toggle('mode-little',mode==='little');document.body.classList.toggle('mode-big',mode==='big');
+ localStorage.setItem('mco_age_mode',mode);document.getElementById('mode-picker').classList.remove('open');
+ const active=document.querySelector('.section.active');if(active)renderWindowGuide(active.id);
+}
+function openModePicker(){document.getElementById('mode-picker').classList.add('open')}
+
 function playFile(path,fallbackText=''){
   stopAudio();
   const audioUrl=new URL(path,document.baseURI).href;
@@ -159,7 +217,7 @@ function stopAudio(){
 }
 function toggleNight(){document.body.classList.toggle('night');localStorage.setItem('mco_night',document.body.classList.contains('night')?'1':'0')}
 function font(v){document.documentElement.style.setProperty('--scale',v===0?1:Math.max(.85,Math.min(1.3,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--scale')||1)+v)))}
-document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.page).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));window.scrollTo({top:0,behavior:'smooth'})});
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.page).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));renderWindowGuide(b.dataset.page);window.scrollTo({top:0,behavior:'smooth'})});
 function cards(target,data,kind){document.getElementById(target).innerHTML=data.map(([title,body])=>'<article class="card"><h3>'+title+'</h3><div class="warm"></div><button class="primary">🔊 Ascultă</button></article>').join('');document.querySelectorAll('#'+target+' .card').forEach((el,i)=>{el.querySelector('.warm').textContent=data[i][1];el.querySelector('button').addEventListener('click',()=>playFile((audioFiles[kind]||[])[i],data[i][1]))})}
 cards('prayers',prayers,'prayers');cards('stories',stories,'stories');cards('carols',carols,'carols');
 function renderDeeds(){let saved=JSON.parse(localStorage.getItem('mco_deeds')||'{}'),today=new Date().toLocaleDateString('en-CA');if(saved.date!==today)saved={date:today,items:[]};document.getElementById('deeds').innerHTML=deeds.map((d,i)=>'<label class="deed"><input type="checkbox" data-deed="'+i+'" '+(saved.items.includes(i)?'checked':'')+'><span>'+d+'</span></label>').join('');updateStars(saved.items.length)}
@@ -172,6 +230,8 @@ function newMemory(){let deck=[...symbols,...symbols].sort(()=>Math.random()-.5)
 document.getElementById('memory').addEventListener('click',e=>{let b=e.target.closest('.mem');if(!b||b.classList.contains('revealed')||b.classList.contains('matched')||flipped.length===2)return;b.textContent=b.dataset.symbol;b.classList.add('revealed');flipped.push(b);if(flipped.length===2){let [a,c]=flipped;if(a.dataset.symbol===c.dataset.symbol){a.classList.add('matched');c.classList.add('matched');flipped=[]}else setTimeout(()=>{[a,c].forEach(x=>{x.textContent='✝️';x.classList.remove('revealed')});flipped=[]},850)}});
 document.getElementById('today').textContent='Astăzi este '+new Intl.DateTimeFormat('ro-RO',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())+'.';
 if(localStorage.getItem('mco_night')==='1')document.body.classList.add('night');
+const savedAgeMode=localStorage.getItem('mco_age_mode');if(savedAgeMode==='little'||savedAgeMode==='big')setAgeMode(savedAgeMode);else openModePicker();
+renderWindowGuide('acasa');
 renderDeeds();renderQuiz();newMemory();
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
