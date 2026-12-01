@@ -122,6 +122,7 @@ body.mode-little .mascot-face{animation:gentleBob 2.8s ease-in-out infinite}
 .place-star{position:absolute;right:10px;top:7px;font-size:1.2rem;color:#c58b31}.adventure-place.visited{border-color:#d6bd82;background:#fffdf6}.adventure-place.visited .place-star{color:#d39a2e}
 .adventure-footer{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:15px;background:#fff;border:1px dashed #ddcda9}.adventure-footer>span{font-size:2rem}.adventure-footer p{margin:0;font-size:.85rem;color:#61566a}
 body.mode-little .adventure-map{border:2px solid #f1d8e6;background:linear-gradient(145deg,#fff7e7,#f8eafd);border-radius:28px}body.mode-little .adventure-heading h2{color:#76509a}body.mode-little .adventure-place{border:2px solid #f0dfd4;border-radius:22px;box-shadow:0 5px 15px #7654a015}body.mode-little .place-art{border-radius:19px;font-size:2.8rem}body.mode-little .place-copy h3{font-size:1.12rem;color:#67447e}body.mode-little .place-copy button{background:#8054a0;padding:9px 14px}body.mode-big .adventure-map{background:linear-gradient(145deg,#f5f8fc,#fffaf0)}
+.nectarie-mission{display:flex;align-items:center;gap:14px;margin-top:16px;padding:16px;border:1px solid #e8d7b6;border-radius:20px;background:linear-gradient(110deg,#fff1d7,#f8e9f4)}.mission-avatar{width:64px;height:64px;flex:0 0 64px;display:grid;place-items:center;border-radius:20px;background:#fff;font-size:2.5rem;box-shadow:0 5px 15px #785a2520}.mission-content{min-width:0}.mission-content h3{margin:3px 0;color:#67447e}.mission-content p{margin:3px 0 9px;color:#62586a;font-size:.88rem}.mission-actions{display:flex;flex-wrap:wrap;gap:8px}.mission-actions button{border:0;border-radius:999px;background:#8054a0;color:white;padding:8px 13px;font-size:.8rem}.mission-actions .mission-voice{background:#fff;color:#67447e;border:1px solid #e2cde1}.badge-shelf{margin-top:17px;padding:15px;border:1px solid #e7dfd7;border-radius:19px;background:#fff}.badge-shelf-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}.badge-shelf-heading h3{margin:3px 0;color:#294a69}.badge-shelf-heading>strong{color:#8054a0}.badge-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}.earned-badge{display:grid;justify-items:center;gap:4px;padding:10px 5px;text-align:center;border-radius:14px;background:#fff8e9;border:1px solid #ead9b9;color:#57465c;font-size:.72rem}.earned-badge .badge-icon{font-size:1.7rem;filter:grayscale(1);opacity:.42}.earned-badge.unlocked{background:linear-gradient(145deg,#fff4d6,#f9e9f3);border-color:#e4c78c}.earned-badge.unlocked .badge-icon{filter:none;opacity:1}.earned-badge small{color:#8a7b83;font-size:.65rem}.earned-badge.unlocked small{color:#85602a}body.mode-little .nectarie-mission{border:2px solid #f0d7e5;border-radius:24px}body.mode-little .badge-shelf{border:2px solid #f0dfd4;border-radius:23px}body.mode-little .earned-badge{border-radius:17px}@media(max-width:520px){.badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nectarie-mission{align-items:flex-start;padding:12px}.mission-avatar{width:50px;height:50px;flex-basis:50px;font-size:2rem}}
 @media(max-width:680px){.adventure-path{grid-template-columns:1fr}.adventure-place{min-height:130px}.place-art{width:82px;flex-basis:82px;min-height:100px}}@media(max-width:380px){.adventure-place{gap:9px;padding:10px}.place-art{width:68px;flex-basis:68px;font-size:2rem}.place-copy h3{font-size:.94rem}.place-copy p{font-size:.76rem}}
 </style>
 </head>
@@ -177,6 +178,8 @@ body.mode-little .adventure-map{border:2px solid #f1d8e6;background:linear-gradi
 <article class="adventure-place place-church"><div class="place-art" aria-hidden="true">⛪<span>🔔</span></div><div class="place-copy"><span class="place-label">LOCUL TAINELOR</span><h3>Biserica minunată</h3><p>Descoperă icoanele, candela și frumusețea bisericii.</p><button type="button" onclick="visitAdventure('biserica')">Pornește →</button></div><span class="place-star" id="visited-biserica">☆</span></article>
 <article class="adventure-place place-games"><div class="place-art" aria-hidden="true">🌈<span>🎮</span></div><div class="place-copy"><span class="place-label">ȚINUTUL JOACELOR</span><h3>Insula provocărilor</h3><p>Joacă-te, răspunde la întrebări și găsește perechile.</p><button type="button" onclick="visitAdventure('jocuri')">Pornește →</button></div><span class="place-star" id="visited-jocuri">☆</span></article>
 </div><div class="adventure-footer"><span>🧒</span><p><strong>Un gând de la Nectarie:</strong> Nu trebuie să te grăbești. Descoperă câte puțin în fiecare zi!</p></div>
+<div class="nectarie-mission"><div class="mission-avatar">🧒</div><div class="mission-content"><span class="adventure-kicker">MISIUNEA LUI NECTARIE</span><h3 id="mission-title">Misiunea de astăzi</h3><p id="mission-text">Alege o poveste și descoperă ce faptă bună ne învață.</p><div class="mission-actions"><button type="button" onclick="startDailyMission()">Încep misiunea →</button><button type="button" class="mission-voice" onclick="speakMission()">🔊 Ascultă</button></div></div></div>
+<div class="badge-shelf"><div class="badge-shelf-heading"><div><span class="adventure-kicker">COLECȚIA MEA</span><h3>Insignele descoperitorului</h3></div><strong id="badge-count">0 / 4</strong></div><div class="badge-grid" id="badge-grid" aria-live="polite"></div></div>
 </section></section>
 <section id="ghid" class="section">
 <div class="card"><h2>✝️ Cum facem Semnul Sfintei Cruci</h2><p>Împreunăm primele trei degete de la mâna dreaptă și strângem celelalte două în palmă.</p><div class="cross-visual" id="cross"><div><b>👆</b><span>1 · FRUNTE</span><small>În numele Tatălui</small></div><div><b>💗</b><span>2 · PIEPT</span><small>și al Fiului</small></div><div><b>👉</b><span>3 · UMĂRUL DREPT</span><small>și al Sfântului</small></div><div><b>👈</b><span>4 · UMĂRUL STÂNG</span><small>Duh. Amin!</small></div></div><button class="primary" onclick="playFile('audio/ghid-rugaciune/instructiuni-semnul-crucii.mp3','Împreunează primele trei degete. La frunte: În numele Tatălui. La piept: și al Fiului. La umărul drept: și al Sfântului. La umărul stâng: Duh. Amin!')">▶️ Ascultă pașii</button></div>
@@ -264,9 +267,32 @@ function updateAdventureProgress(){
 }
 function visitAdventure(page){
  const visited=JSON.parse(localStorage.getItem('mco_adventure_visited')||'[]');if(!visited.includes(page)){visited.push(page);localStorage.setItem('mco_adventure_visited',JSON.stringify(visited))}
- updateAdventureProgress();const button=document.querySelector('#nav button[data-page="'+page+'"]');if(button)button.click();
+ updateAdventureProgress();renderBadges();const button=document.querySelector('#nav button[data-page="'+page+'"]');if(button)button.click();
 }
 
+const dailyMissions=[
+ {title:'Misiunea poveștii',text:'Mergi în Grădina poveștilor și ascultă o întâmplare despre bunătate.',page:'povesti',voice:'Hai să mergem în Grădina poveștilor! Alege o poveste și ascultă cu atenție.'},
+ {title:'Misiunea rugăciunii',text:'Vizitează ghidul și descoperă cum facem Semnul Sfintei Cruci.',page:'ghid',voice:'Astăzi învățăm cum facem Semnul Sfintei Cruci, cu răbdare și atenție.'},
+ {title:'Misiunea bisericii',text:'Descoperă ce ne spun icoanele și la ce folosește candela.',page:'biserica',voice:'Hai să descoperim împreună câteva lucruri frumoase din biserică.'},
+ {title:'Misiunea jocurilor',text:'Răspunde la întrebări și încearcă jocul de memorie.',page:'jocuri',voice:'Este timpul pentru o provocare! Joacă-te și învață ceva nou.'}
+];
+function currentMission(){const day=new Date().getDate();return dailyMissions[(day-1)%dailyMissions.length]}
+function renderMission(){const m=currentMission();const t=document.getElementById('mission-title'),p=document.getElementById('mission-text');if(t)t.textContent=m.title;if(p)p.textContent=m.text}
+function startDailyMission(){const m=currentMission();visitAdventure(m.page)}
+function speakMission(){speak(currentMission().voice)}
+function renderBadges(){
+ const visited=JSON.parse(localStorage.getItem('mco_adventure_visited')||'[]');
+ const deedData=JSON.parse(localStorage.getItem('mco_deeds')||'{}');
+ const earned=[
+  {icon:'🧭',name:'Primul pas',hint:'Ai vizitat un loc',ok:visited.length>=1},
+  {icon:'📚',name:'Iubitor de povești',hint:'Ai vizitat poveștile',ok:visited.includes('povesti')},
+  {icon:'⛪',name:'Prieten al bisericii',hint:'Ai vizitat biserica',ok:visited.includes('biserica')},
+  {icon:'🌟',name:'Explorator curajos',hint:'Ai descoperit toate locurile',ok:['ghid','povesti','biserica','jocuri'].every(x=>visited.includes(x))}
+ ];
+ const grid=document.getElementById('badge-grid');if(!grid)return;
+ grid.innerHTML=earned.map(b=>'<div class="earned-badge '+(b.ok?'unlocked':'')+'"><span class="badge-icon">'+b.icon+'</span><strong>'+b.name+'</strong><small>'+(b.ok?'Obținută':b.hint)+'</small></div>').join('');
+ const count=document.getElementById('badge-count');if(count)count.textContent=earned.filter(b=>b.ok).length+' / '+earned.length;
+}
 function explainCurrentPage(){
  const active=document.querySelector('.section.active');if(!active)return;
  const data=pageGuides[active.id];if(data)speak(data[2]);
@@ -329,7 +355,7 @@ function cards(target,data,kind){document.getElementById(target).innerHTML=data.
 cards('prayers',prayers,'prayers');cards('stories',stories,'stories');cards('carols',carols,'carols');
 function renderDeeds(){let saved=JSON.parse(localStorage.getItem('mco_deeds')||'{}'),today=new Date().toLocaleDateString('en-CA');if(saved.date!==today)saved={date:today,items:[]};document.getElementById('deeds').innerHTML=deeds.map((d,i)=>'<label class="deed"><input type="checkbox" data-deed="'+i+'" '+(saved.items.includes(i)?'checked':'')+'><span>'+d+'</span></label>').join('');updateStars(saved.items.length)}
 function updateStars(n){document.getElementById('stars').textContent='⭐'.repeat(n)+'☆'.repeat(8-n)+' ('+n+'/8)'}
-document.getElementById('deeds').addEventListener('change',e=>{if(!e.target.matches('[data-deed]'))return;let today=new Date().toLocaleDateString('en-CA'),items=[...document.querySelectorAll('[data-deed]:checked')].map(x=>Number(x.dataset.deed));localStorage.setItem('mco_deeds',JSON.stringify({date:today,items}));updateStars(items.length);if(e.target.checked)playFile('audio/efecte/sunet-steluta-fapta-buna.wav')});
+document.getElementById('deeds').addEventListener('change',e=>{if(!e.target.matches('[data-deed]'))return;let today=new Date().toLocaleDateString('en-CA'),items=[...document.querySelectorAll('[data-deed]:checked')].map(x=>Number(x.dataset.deed));localStorage.setItem('mco_deeds',JSON.stringify({date:today,items}));updateStars(items.length);if(e.target.checked)playFile('audio/efecte/sunet-steluta-fapta-buna.wav');renderBadges()});
 function renderQuiz(){document.getElementById('quiz').innerHTML=questions.map((q,i)=>'<div class="quiz-item"><b>'+(i+1)+'. '+q[0]+'</b>'+q[1].map((o,j)=>'<button class="quiz-opt" data-q="'+i+'" data-a="'+j+'">'+o+'</button>').join('')+'</div>').join('')}
 document.getElementById('quiz').addEventListener('click',e=>{let b=e.target.closest('[data-q]');if(!b||answered.has(+b.dataset.q))return;let i=+b.dataset.q,ok=+b.dataset.a===questions[i][2];answered.add(i);b.classList.add(ok?'correct':'wrong');if(ok){quizScore++;playFile('audio/efecte/sunet-raspuns-corect.wav')}else{stopAudio()}document.querySelectorAll('[data-q="'+i+'"]').forEach(x=>x.disabled=true);document.getElementById('score').textContent='Răspunsuri corecte: '+quizScore+' / '+answered.size;if(answered.size===questions.length){let reset=document.createElement('button');reset.textContent='Reia quiz-ul';reset.onclick=()=>{quizScore=0;answered.clear();renderQuiz();document.getElementById('score').textContent=''};document.getElementById('quiz').append(reset)}});
 const symbols=['☦️','🕊️','🕯️','⛪','📖','🌟','🌿','👼'];
@@ -340,6 +366,7 @@ if(localStorage.getItem('mco_night')==='1')document.body.classList.add('night');
 const savedAgeMode=localStorage.getItem('mco_age_mode');if(savedAgeMode==='little'||savedAgeMode==='big')setAgeMode(savedAgeMode);else openModePicker();
 renderWindowGuide('acasa');
 updateAdventureProgress();
+renderMission();renderBadges();
 renderDeeds();renderQuiz();newMemory();
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
