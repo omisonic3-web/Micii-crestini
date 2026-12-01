@@ -111,6 +111,18 @@ body.mode-little .mascot-face{animation:gentleBob 2.8s ease-in-out infinite}
 @media(max-width:520px){body.mode-little .kid-mascot{right:8px;bottom:8px;max-width:calc(100% - 16px)}.mascot-face{width:42px;height:42px;flex-basis:42px}}
 @media(prefers-reduced-motion:reduce){body.mode-little .mascot-face{animation:none}}
 
+/* Harta aventurii */
+.adventure-map{margin:22px 0;padding:clamp(16px,3vw,26px);border:1px solid #e6d9c8;border-radius:25px;background:linear-gradient(145deg,#fffaf0,#f2f7ff);box-shadow:0 8px 26px #344c6510}
+.adventure-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.adventure-kicker,.place-label{font-size:.68rem;letter-spacing:.13em;font-weight:900;color:#98702d}.adventure-heading h2{margin:4px 0;font-family:Georgia,serif;color:#244b70}.adventure-heading p{margin:0;color:#6b6b72}
+.adventure-progress{flex:0 0 auto;display:grid;gap:2px;text-align:center;padding:10px 13px;border-radius:16px;background:#fff;border:1px solid #eadfcf;color:#5f5260;font-size:.7rem}.adventure-progress strong{font-size:1.35rem;color:#8b55a2}
+.adventure-path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.adventure-place{position:relative;display:flex;align-items:center;gap:13px;min-width:0;padding:13px;border-radius:19px;border:1px solid #e7dfd7;background:#fff;box-shadow:0 4px 13px #344c650a}
+.place-art{width:96px;min-height:110px;flex:0 0 96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:15px;background:linear-gradient(145deg,#f9e8bf,#f6dce6);font-size:2.4rem}.place-art span{font-size:1.8rem;margin-top:-9px}
+.place-stories .place-art{background:linear-gradient(145deg,#dff0d7,#fff0cf)}.place-church .place-art{background:linear-gradient(145deg,#dcecff,#eee3ff)}.place-games .place-art{background:linear-gradient(145deg,#ffe1ce,#e7e2ff)}
+.place-copy{min-width:0}.place-copy h3{margin:3px 0;font-size:1.02rem;color:#294a69}.place-copy p{margin:4px 0 9px;font-size:.82rem;line-height:1.4;color:#68636a}.place-copy button{padding:7px 11px;border:0;border-radius:999px;background:#285b84;color:white;font-size:.78rem}
+.place-star{position:absolute;right:10px;top:7px;font-size:1.2rem;color:#c58b31}.adventure-place.visited{border-color:#d6bd82;background:#fffdf6}.adventure-place.visited .place-star{color:#d39a2e}
+.adventure-footer{display:flex;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:15px;background:#fff;border:1px dashed #ddcda9}.adventure-footer>span{font-size:2rem}.adventure-footer p{margin:0;font-size:.85rem;color:#61566a}
+body.mode-little .adventure-map{border:2px solid #f1d8e6;background:linear-gradient(145deg,#fff7e7,#f8eafd);border-radius:28px}body.mode-little .adventure-heading h2{color:#76509a}body.mode-little .adventure-place{border:2px solid #f0dfd4;border-radius:22px;box-shadow:0 5px 15px #7654a015}body.mode-little .place-art{border-radius:19px;font-size:2.8rem}body.mode-little .place-copy h3{font-size:1.12rem;color:#67447e}body.mode-little .place-copy button{background:#8054a0;padding:9px 14px}body.mode-big .adventure-map{background:linear-gradient(145deg,#f5f8fc,#fffaf0)}
+@media(max-width:680px){.adventure-path{grid-template-columns:1fr}.adventure-place{min-height:130px}.place-art{width:82px;flex-basis:82px;min-height:100px}}@media(max-width:380px){.adventure-place{gap:9px;padding:10px}.place-art{width:68px;flex-basis:68px;font-size:2rem}.place-copy h3{font-size:.94rem}.place-copy p{font-size:.76rem}}
 </style>
 </head>
 <body>
@@ -157,7 +169,15 @@ body.mode-little .mascot-face{animation:gentleBob 2.8s ease-in-out infinite}
 <section id="acasa" class="section active">
 <div class="card"><h2>📅 Bine ai venit, micule creștin!</h2><p id="today">Astăzi ne bucurăm de o nouă zi dăruită de Dumnezeu.</p><div class="warm"><b>Perioada liturgică:</b> Calendarul sărbătorilor este prezentat ca reper educativ; verifică datele în calendarul bisericesc al anului curent.<br><b>Sfatul zilei:</b> Fă o faptă bună pe ascuns, așa cum făcea Sfântul Nicolae!</div><button class="primary" onclick="playFile('audio/calendar-biserica/explicatie-postul-pe-intelesul-copiilor.mp3','Postul este o vreme de pregătire prin rugăciune, răbdare, bunătate și fapte bune.')">🔊 Ce este postul?</button></div>
 <div class="card"><h3>🌟 Marile sărbători ortodoxe</h3><div class="grid"><div class="warm"><b>🎄 25 Decembrie — Nașterea Domnului</b><br>Pruncul Iisus Se naște în peștera din Betleem.</div><div class="warm"><b>💧 6 Ianuarie — Botezul Domnului</b><br>Domnul Iisus este botezat în râul Iordan.</div><div class="warm"><b>🌿 Duminica Floriilor</b><br>Intrarea Domnului în Ierusalim.</div><div class="warm"><b>🌅 Învierea Domnului</b><br>Cea mai mare sărbătoare a luminii și bucuriei.</div></div></div>
-</section>
+<section class="adventure-map" aria-labelledby="adventure-title">
+<div class="adventure-heading"><div><span class="adventure-kicker">MICĂ AVENTURĂ</span><h2 id="adventure-title">🗺️ Harta descoperirilor</h2><p>Alege un loc și pornește într-o nouă descoperire!</p></div><div class="adventure-progress"><strong id="adventure-count">0 / 4</strong><span>locuri vizitate ⭐</span></div></div>
+<div class="adventure-path">
+<article class="adventure-place place-prayer"><div class="place-art" aria-hidden="true">🌤️<span>🙏</span></div><div class="place-copy"><span class="place-label">PRIMUL POPAS</span><h3>Colțul rugăciunii</h3><p>Învață cum ne rugăm și descoperă rugăciuni frumoase.</p><button type="button" onclick="visitAdventure('ghid')">Pornește →</button></div><span class="place-star" id="visited-ghid">☆</span></article>
+<article class="adventure-place place-stories"><div class="place-art" aria-hidden="true">🌳<span>📖</span></div><div class="place-copy"><span class="place-label">LUMEA POVEȘTILOR</span><h3>Grădina poveștilor</h3><p>Ascultă întâmplări biblice și află despre sfinți.</p><button type="button" onclick="visitAdventure('povesti')">Pornește →</button></div><span class="place-star" id="visited-povesti">☆</span></article>
+<article class="adventure-place place-church"><div class="place-art" aria-hidden="true">⛪<span>🔔</span></div><div class="place-copy"><span class="place-label">LOCUL TAINELOR</span><h3>Biserica minunată</h3><p>Descoperă icoanele, candela și frumusețea bisericii.</p><button type="button" onclick="visitAdventure('biserica')">Pornește →</button></div><span class="place-star" id="visited-biserica">☆</span></article>
+<article class="adventure-place place-games"><div class="place-art" aria-hidden="true">🌈<span>🎮</span></div><div class="place-copy"><span class="place-label">ȚINUTUL JOACELOR</span><h3>Insula provocărilor</h3><p>Joacă-te, răspunde la întrebări și găsește perechile.</p><button type="button" onclick="visitAdventure('jocuri')">Pornește →</button></div><span class="place-star" id="visited-jocuri">☆</span></article>
+</div><div class="adventure-footer"><span>🧒</span><p><strong>Un gând de la Nectarie:</strong> Nu trebuie să te grăbești. Descoperă câte puțin în fiecare zi!</p></div>
+</section></section>
 <section id="ghid" class="section">
 <div class="card"><h2>✝️ Cum facem Semnul Sfintei Cruci</h2><p>Împreunăm primele trei degete de la mâna dreaptă și strângem celelalte două în palmă.</p><div class="cross-visual" id="cross"><div><b>👆</b><span>1 · FRUNTE</span><small>În numele Tatălui</small></div><div><b>💗</b><span>2 · PIEPT</span><small>și al Fiului</small></div><div><b>👉</b><span>3 · UMĂRUL DREPT</span><small>și al Sfântului</small></div><div><b>👈</b><span>4 · UMĂRUL STÂNG</span><small>Duh. Amin!</small></div></div><button class="primary" onclick="playFile('audio/ghid-rugaciune/instructiuni-semnul-crucii.mp3','Împreunează primele trei degete. La frunte: În numele Tatălui. La piept: și al Fiului. La umărul drept: și al Sfântului. La umărul stâng: Duh. Amin!')">▶️ Ascultă pașii</button></div>
 <div class="card"><h3>🎧 Exemple audio de rugăciune</h3>
@@ -237,6 +257,16 @@ function renderWindowGuide(page){
  const mascot=document.getElementById('mascot-message');if(mascot)mascot.textContent=little?data[2]:'Poți schimba oricând modul de învățare.';
 }
 
+function updateAdventureProgress(){
+ const visited=JSON.parse(localStorage.getItem('mco_adventure_visited')||'[]');
+ ['ghid','povesti','biserica','jocuri'].forEach(id=>{const star=document.getElementById('visited-'+id),card=star&&star.closest('.adventure-place');if(star){const done=visited.includes(id);star.textContent=done?'⭐':'☆';star.setAttribute('aria-label',done?'Loc descoperit':'Încă nedescoperit');if(card)card.classList.toggle('visited',done)}});
+ const count=document.getElementById('adventure-count');if(count)count.textContent=visited.filter(id=>['ghid','povesti','biserica','jocuri'].includes(id)).length+' / 4';
+}
+function visitAdventure(page){
+ const visited=JSON.parse(localStorage.getItem('mco_adventure_visited')||'[]');if(!visited.includes(page)){visited.push(page);localStorage.setItem('mco_adventure_visited',JSON.stringify(visited))}
+ updateAdventureProgress();const button=document.querySelector('#nav button[data-page="'+page+'"]');if(button)button.click();
+}
+
 function explainCurrentPage(){
  const active=document.querySelector('.section.active');if(!active)return;
  const data=pageGuides[active.id];if(data)speak(data[2]);
@@ -309,6 +339,7 @@ document.getElementById('today').textContent='Astăzi este '+new Intl.DateTimeFo
 if(localStorage.getItem('mco_night')==='1')document.body.classList.add('night');
 const savedAgeMode=localStorage.getItem('mco_age_mode');if(savedAgeMode==='little'||savedAgeMode==='big')setAgeMode(savedAgeMode);else openModePicker();
 renderWindowGuide('acasa');
+updateAdventureProgress();
 renderDeeds();renderQuiz();newMemory();
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
