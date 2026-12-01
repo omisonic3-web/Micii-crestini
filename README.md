@@ -6,7 +6,15 @@ Website educativ static pentru copii, cu specific ortodox, în limba română.
 
 Proiectul este exclusiv un website static. Nu folosește Supabase, baze de date, autentificare sau servicii backend.
 
-## Module prevăzute în prototip
+## Tehnologii și publicare
+
+- HTML, CSS și JavaScript
+- Resurse audio și vizuale locale, pe măsură ce sunt adăugate
+- GitHub Pages pentru găzduire statică
+- Salvarea locală în browser a preferințelor și progresului
+- Service worker pentru cache și acces offline după prima încărcare
+
+## Module
 
 - Acasă și calendar
 - Cum ne rugăm
@@ -16,33 +24,25 @@ Proiectul este exclusiv un website static. Nu folosește Supabase, baze de date,
 - Colinde
 - Jocuri și quiz
 - Fapte bune și progres zilnic
-- Redare audio MP3, cu voce de rezervă în browser
-
-## Tehnologii și publicare
-
-- HTML, CSS și JavaScript
-- Resurse audio și vizuale incluse în repository
-- GitHub Pages pentru găzduire statică
-- Salvarea locală în browser a preferințelor și progresului, unde este necesar
-- Service worker / PWA pentru acces offline, dacă este potrivit implementării
+- Redare vocală prin funcția de sinteză vocală a browserului, dacă este disponibilă
 
 ## Plan de dezvoltare
 
-1. Integrarea fișierului HTML original ca punct de plecare, păstrând conținutul.
-2. Verificarea și organizarea resurselor audio și vizuale.
-3. Modernizarea interfeței pentru mobil, tabletă și desktop.
+1. Integrarea și verificarea prototipului HTML original — începută.
+2. Organizarea resurselor audio și vizuale locale.
+3. Modernizarea și verificarea interfeței pe mobil, tabletă și desktop.
 4. Extinderea jocurilor, quiz-urilor și sistemului de progres local.
-5. Pregătirea și testarea funcționării offline.
-6. Publicarea și testarea website-ului prin GitHub Pages.
+5. Testarea funcționării offline pe dispozitive reale.
+6. Publicarea prin GitHub Pages.
 
 ## Principii
 
 - Website static, fără backend și fără Supabase.
 - Conținut potrivit vârstei și prezentat cu respect față de tradiția ortodoxă.
 - Interfață simplă, prietenoasă și accesibilă copiilor.
-- Fără pierderea conținutului din prototip.
 - Funcțiile esențiale trebuie să poată fi folosite offline.
+- Audio-ul MP3 va funcționa după adăugarea fișierelor audio în repository; în lipsa lor, website-ul folosește vocea disponibilă în browser.
 
 ## Stare
 
-Repository inițializat. Prototipul HTML original este disponibil separat și urmează să fie integrat ca primă versiune a website-ului.
+Prima versiune statică este în repository: `index.html` și `sw.js`. Codul JavaScript din pagină a trecut verificarea de sintaxă. Urmează testarea vizuală și funcțională în browser și integrarea resurselor audio originale.
