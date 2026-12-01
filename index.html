@@ -87,12 +87,12 @@ stories:['audio/povesti/poveste-facerea-lumii.mp3','audio/povesti/poveste-arca-l
 carols:['audio/colinde/colind-steaua-sus-rasare.wav','audio/colinde/colind-o-ce-veste-minunata.wav','audio/colinde/colind-astazi-s-a-nascut-hristos.wav','audio/colinde/cantare-hristos-a-inviat.wav']};
 function playFile(path,fallbackText=''){
 stopAudio();
-const player=new Audio(path);audio=player;
+const audioUrl=new URL(path,document.baseURI).href;const player=new Audio();player.preload='auto';player.src=audioUrl;audio=player;
 document.getElementById('audio-status').textContent='Se încarcă înregistrarea…';
 player.addEventListener('playing',()=>document.getElementById('audio-status').textContent='Se redă înregistrarea audio');
 player.addEventListener('ended',()=>{audio=null;document.getElementById('audio-status').textContent='Redare încheiată'});
-player.addEventListener('error',()=>{audio=null;document.getElementById('audio-status').textContent='Fișier indisponibil – folosim vocea browserului';if(fallbackText)speak(fallbackText)});
-player.play().catch(()=>{audio=null;document.getElementById('audio-status').textContent='Nu s-a putut porni audio';if(fallbackText)speak(fallbackText)});
+player.addEventListener('error',()=>{const code=player.error?player.error.code:'necunoscut';audio=null;document.getElementById('audio-status').textContent='Eroare audio ('+code+'): '+audioUrl+' – folosim vocea browserului';if(fallbackText)speak(fallbackText)});
+player.play().catch(err=>{audio=null;document.getElementById('audio-status').textContent='Redare blocată ('+err.name+'): '+audioUrl;if(fallbackText)speak(fallbackText)});
 }
 function speak(text){stopAudio();if(!('speechSynthesis'in window)){document.getElementById('audio-status').textContent='Vocea browserului nu este disponibilă';return}const u=new SpeechSynthesisUtterance(text);u.lang='ro-RO';u.rate=.92;u.onend=()=>document.getElementById('audio-status').textContent='Pregătit – vocea browserului';speechSynthesis.speak(u);document.getElementById('audio-status').textContent='Redare voce browser';}
 function stopAudio(){if('speechSynthesis'in window)speechSynthesis.cancel();if(audio){audio.pause();audio.currentTime=0;audio=null}document.getElementById('audio-status').textContent='Oprit'}
