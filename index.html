@@ -78,6 +78,39 @@ body.mode-big .window-guide{background:linear-gradient(110deg,#eaf2fb,#f7f3e9);b
 body.mode-little .cross-visual div{border-radius:20px;min-height:112px}.cross-visual .arrow{color:#8b55a2;font-size:1.2rem}
 @media(max-width:560px){.mode-options{grid-template-columns:1fr}.mode-option{min-height:190px}.window-guide{align-items:flex-start;padding:12px}.guide-symbol{width:46px;height:46px;flex-basis:46px;font-size:1.7rem}.cross-visual{grid-template-columns:repeat(2,1fr)}}
 
+
+/* Modul Descopar: ghidaj prietenos si invatare vizuala */
+body.mode-little header{position:relative;overflow:hidden;background:linear-gradient(125deg,#7654a6,#df8b9c 58%,#efa85f)}
+body.mode-little header:after{content:"✦  ✧   ☁   ✦";position:absolute;right:4%;top:12px;color:#fff9;font-size:2rem;letter-spacing:15px;pointer-events:none}
+body.mode-little .card h2,body.mode-little .card h3{font-family:system-ui,sans-serif;font-weight:850}
+body.mode-little .card{padding:clamp(17px,3vw,25px)}
+body.mode-little .grid .warm{border:1px solid #f1d6c3;border-left:5px solid var(--gold);box-shadow:0 4px 12px #9a668012}
+body.mode-little .window-guide{position:relative;overflow:hidden;box-shadow:0 8px 24px #a36a8420}
+body.mode-little .window-guide:after{content:"✦";position:absolute;right:16px;top:4px;font-size:3rem;color:#dba7bd55}
+body.mode-little .guide-symbol{background:#fff;border-radius:19px;box-shadow:0 4px 12px #72508016}
+.guide-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.guide-actions button{font-size:.84rem;padding:8px 12px}
+body.mode-little .guide-actions button{background:#8054a0;color:white;border:0;border-radius:999px}
+.kid-mascot{display:none}
+body.mode-little .kid-mascot{display:flex;align-items:center;gap:10px;position:fixed;right:14px;bottom:14px;z-index:30;max-width:min(330px,calc(100% - 28px));padding:9px 13px 9px 9px;border:2px solid #efd6e4;border-radius:22px;background:#fffaf4;color:#473653;box-shadow:0 8px 28px #40244a25}
+.mascot-face{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(145deg,#ffe4a8,#f7bdd2);font-size:1.9rem}
+.mascot-copy{min-width:0;font-size:.78rem;line-height:1.35}.mascot-copy strong{display:block;color:#8054a0;font-size:.84rem}.mascot-copy span{display:block}
+.mascot-close{align-self:flex-start;border:0!important;background:transparent!important;padding:2px 5px!important;color:#8054a0!important}
+body.mode-little .audio-widget{box-shadow:0 8px 22px #7654a630}
+.kid-illustration{display:none}
+body.mode-little .kid-illustration{display:block;width:100%;max-width:330px;margin:12px auto}
+.kid-illustration svg{display:block;width:100%;height:auto}
+body.mode-little .cross-visual div{position:relative;overflow:hidden}
+body.mode-little .cross-visual div:after{content:"";position:absolute;inset:auto 12px 8px;height:3px;border-radius:5px;background:#e9d8ec}
+.cross-visual div small{line-height:1.35}
+.guide-step{display:flex;align-items:center;gap:10px;margin:10px 0;padding:12px;border-radius:15px;background:#fff8ed;border:1px solid #f0dfc8}
+.guide-step .step-number{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;background:#8054a0;color:white;font-weight:900}
+.guide-step p{margin:0}
+@keyframes gentleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+body.mode-little .mascot-face{animation:gentleBob 2.8s ease-in-out infinite}
+@media(max-width:520px){body.mode-little .kid-mascot{right:8px;bottom:8px;max-width:calc(100% - 16px)}.mascot-face{width:42px;height:42px;flex-basis:42px}}
+@media(prefers-reduced-motion:reduce){body.mode-little .mascot-face{animation:none}}
+
 </style>
 </head>
 <body>
@@ -97,6 +130,7 @@ body.mode-little .cross-visual div{border-radius:20px;min-height:112px}.cross-vi
 <nav class="nav no-print" id="nav">
 <button class="active" data-page="acasa">🏠 Acasă & Calendar</button><button data-page="ghid">✝️ Cum ne rugăm</button><button data-page="rugaciuni">🙏 Rugăciuni</button><button data-page="povesti">📖 Povești & Sfinți</button><button data-page="biserica">⛪ Sfânta Biserică</button><button data-page="colinde">🎶 Colinde</button><button data-page="jocuri">🎮 Jocuri & Quiz</button><button data-page="fapte">⭐ Fapte Bune</button>
 </nav>
+<div class="kid-mascot" id="kid-mascot"><div class="mascot-face" aria-hidden="true">🧒</div><div class="mascot-copy"><strong>Salut! Eu sunt Nectarie.</strong><span id="mascot-message">Hai să descoperim lucruri frumoase!</span></div><button class="mascot-close" onclick="this.parentElement.style.display='none'" aria-label="Închide mesajul">×</button></div>
 <main>
 <section id="acasa" class="section active">
 <div class="card"><h2>📅 Bine ai venit, micule creștin!</h2><p id="today">Astăzi ne bucurăm de o nouă zi dăruită de Dumnezeu.</p><div class="warm"><b>Perioada liturgică:</b> Calendarul sărbătorilor este prezentat ca reper educativ; verifică datele în calendarul bisericesc al anului curent.<br><b>Sfatul zilei:</b> Fă o faptă bună pe ascuns, așa cum făcea Sfântul Nicolae!</div><button class="primary" onclick="playFile('audio/calendar-biserica/explicatie-postul-pe-intelesul-copiilor.mp3','Postul este o vreme de pregătire prin rugăciune, răbdare, bunătate și fapte bune.')">🔊 Ce este postul?</button></div>
@@ -177,8 +211,29 @@ function renderWindowGuide(page){
  let guide=section.querySelector('.window-guide');
  if(!guide){guide=document.createElement('aside');guide.className='window-guide';section.insertBefore(guide,section.firstChild)}
  const data=pageGuides[page];const little=document.body.classList.contains('mode-little');
- guide.innerHTML='<div class="guide-symbol">'+data[0]+'</div><div><h3>'+(little?'Ce descoperim aici?':data[1])+'</h3><p>'+(little?data[2]:data[3])+'</p>'+(little?'<p class="guide-say">💡 '+data[1]+'</p>':'')+'</div>';
+ guide.innerHTML='<div class="guide-symbol">'+data[0]+'</div><div><h3>'+(little?'Ce descoperim aici?':data[1])+'</h3><p>'+(little?data[2]:data[3])+'</p>'+(little?'<div class="guide-actions"><button type="button" onclick="explainCurrentPage()">🔊 Ascultă explicația</button><button type="button" onclick="showPageTip()">💡 Un mic sfat</button></div>':'')+'</div>';
+ const mascot=document.getElementById('mascot-message');if(mascot)mascot.textContent=little?data[2]:'Poți schimba oricând modul de învățare.';
 }
+
+function explainCurrentPage(){
+ const active=document.querySelector('.section.active');if(!active)return;
+ const data=pageGuides[active.id];if(data)speak(data[2]);
+}
+function showPageTip(){
+ const active=document.querySelector('.section.active');if(!active)return;
+ const tips={
+ acasa:'Alege o sărbătoare sau o secțiune din meniu. Poți reveni aici oricând!',
+ ghid:'Privește fiecare imagine în ordine și ascultă explicația înainte să încerci.',
+ rugaciuni:'Poți asculta rugăciunea de câte ori dorești. Nu te grăbi.',
+ povesti:'După fiecare poveste, gândește-te ce faptă bună ai putea face și tu.',
+ biserica:'Întreabă un adult dacă vrei să afli mai multe despre obiectele din biserică.',
+ colinde:'Alege o cântare și urmărește playerul audio din partea de sus a paginii.',
+ jocuri:'Încearcă din nou dacă nu nimerești. Greșelile ne ajută să învățăm!',
+ fapte:'Bifează numai faptele bune pe care le-ai făcut cu adevărat astăzi.'
+ };
+ speak(tips[active.id]||'Descoperă în ritmul tău!');
+}
+
 function setAgeMode(mode){
  document.body.classList.toggle('mode-little',mode==='little');document.body.classList.toggle('mode-big',mode==='big');
  localStorage.setItem('mco_age_mode',mode);document.getElementById('mode-picker').classList.remove('open');
