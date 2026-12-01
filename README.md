@@ -9,7 +9,7 @@ Proiectul este exclusiv un website static. Nu folosește Supabase, baze de date,
 ## Tehnologii și publicare
 
 - HTML, CSS și JavaScript
-- Resurse audio și vizuale locale, pe măsură ce sunt adăugate
+- PWA instalabilă, cu manifest și pictogramă SVG
 - GitHub Pages pentru găzduire statică
 - Salvarea locală în browser a preferințelor și progresului
 - Service worker pentru cache și acces offline după prima încărcare
@@ -28,12 +28,13 @@ Proiectul este exclusiv un website static. Nu folosește Supabase, baze de date,
 
 ## Plan de dezvoltare
 
-1. Integrarea și verificarea prototipului HTML original — începută.
-2. Organizarea resurselor audio și vizuale locale.
-3. Modernizarea și verificarea interfeței pe mobil, tabletă și desktop.
-4. Extinderea jocurilor, quiz-urilor și sistemului de progres local.
-5. Testarea funcționării offline pe dispozitive reale.
-6. Publicarea prin GitHub Pages.
+1. Integrarea și verificarea prototipului HTML — versiune de bază realizată.
+2. Pregătirea PWA și a cache-ului offline — realizată la nivel de fișiere.
+3. Organizarea resurselor audio și vizuale locale.
+4. Modernizarea și verificarea interfeței pe mobil, tabletă și desktop.
+5. Extinderea jocurilor, quiz-urilor și sistemului de progres local.
+6. Testarea funcționării offline pe dispozitive reale.
+7. Publicarea prin GitHub Pages.
 
 ## Principii
 
@@ -45,4 +46,4 @@ Proiectul este exclusiv un website static. Nu folosește Supabase, baze de date,
 
 ## Stare
 
-Prima versiune statică este în repository: `index.html` și `sw.js`. Codul JavaScript din pagină a trecut verificarea de sintaxă. Urmează testarea vizuală și funcțională în browser și integrarea resurselor audio originale.
+Fișiere principale: `index.html`, `sw.js`, `manifest.json`, `icon.svg`. JavaScript-ul paginii și service worker-ul au trecut verificarea de sintaxă. Manifestul este JSON valid. Urmează testarea în browser, integrarea resurselor audio și verificarea comportamentului offline pe dispozitive.
