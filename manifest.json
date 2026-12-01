@@ -1,0 +1,20 @@
+{
+  "name": "Micul Creștin Ortodox",
+  "short_name": "Micul Creștin",
+  "description": "Rugăciuni, povești, sfinți, colinde și jocuri pentru copii.",
+  "lang": "ro",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fdf9f1",
+  "theme_color": "#1c4e80",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
