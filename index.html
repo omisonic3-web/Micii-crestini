@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1c4e80">
+<title>Micul Creștin Ortodox</title>
+<style>
+:root{--bg:#fdf9f1;--surface:#fff;--warm:#f7efe0;--blue:#1c4e80;--gold:#c88a2b;--text:#2a231c;--muted:#685b4e;--border:#e5d8c0;--scale:1}
+*{box-sizing:border-box}body{margin:0;padding-bottom:32px;background:var(--bg);color:var(--text);font:calc(16px * var(--scale))/1.6 system-ui,sans-serif}
+body.night{--bg:#1c222b;--surface:#262e3a;--warm:#2f3847;--blue:#7ab3ef;--gold:#e0ad58;--text:#eef2f7;--muted:#b0bccb;--border:#3a4556}
+header{background:linear-gradient(135deg,#1c4e80,#123354);color:white;text-align:center;padding:22px 16px;border-bottom:4px solid var(--gold)}
+h1,h2,h3{line-height:1.25}h1{margin:0;font-family:Georgia,serif}header p{margin:8px 0;color:#dce9f7}
+.controls,.nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+button{font:inherit;font-weight:700;cursor:pointer;border:1px solid var(--border);border-radius:11px;padding:9px 13px;background:var(--warm);color:var(--text)}
+.controls button{background:#ffffff20;border-color:#ffffff55;color:white;border-radius:30px}
+nav{max-width:1100px;margin:auto;padding:14px 12px}.nav button.active,.primary{background:var(--blue);color:white;border-color:var(--blue)}
+main{max-width:1000px;margin:auto;padding:0 16px}.section{display:none}.section.active{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:0 5px 18px #0000000c}
+h2,h3{color:var(--blue);font-family:Georgia,serif}.warm{background:var(--warm);padding:13px;border-left:4px solid var(--gold);border-radius:10px;margin:10px 0;white-space:pre-line}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.small{color:var(--muted);font-size:.9rem}.audio{background:var(--warm);padding:8px;text-align:center;border-bottom:1px solid var(--border)}
+.quiz-opt{display:block;width:100%;text-align:left;margin:7px 0}.correct{background:#d4f0df;color:#15472a}.wrong{background:#fadbd8;color:#6e1b1c}
+.memory{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px;margin:16px auto}.mem{aspect-ratio:1;font-size:1.7rem;background:var(--blue);color:white}.mem.revealed,.mem.matched{background:var(--warm);color:var(--text)}
+.deed{display:flex;gap:10px;padding:9px;border-bottom:1px solid var(--border)}.stars{font-size:1.5rem;letter-spacing:3px}
+@media(max-width:520px){.nav button{flex:1 1 44%;font-size:.84rem}.card{padding:15px}.memory{gap:6px}}
+@media print{header,.audio,nav,.no-print{display:none!important}.section{display:none!important}#fapte{display:block!important}body{background:white;color:black}}
+</style>
+</head>
+<body>
+<header>
+<h1>☦️ Micul Creștin Ortodox</h1>
+<p>Rugăciuni, povești biblice, sfinți, colinde și jocuri pentru copii</p>
+<div class="controls no-print">
+<button onclick="toggleNight()">🌙 Mod liniștit</button><button onclick="font(-.05)">A-</button><button onclick="font(0)">A</button><button onclick="font(.18)">A+</button><button onclick="print()">🖨️ Printează fișa</button>
+</div>
+</header>
+<div class="audio no-print">🔊 Audio: <strong id="audio-status">Pregătit – vocea browserului</strong> <button onclick="stopAudio()">Oprește</button></div>
+<nav class="nav no-print" id="nav">
+<button class="active" data-page="acasa">🏠 Acasă & Calendar</button><button data-page="ghid">✝️ Cum ne rugăm</button><button data-page="rugaciuni">🙏 Rugăciuni</button><button data-page="povesti">📖 Povești & Sfinți</button><button data-page="biserica">⛪ Sfânta Biserică</button><button data-page="colinde">🎶 Colinde</button><button data-page="jocuri">🎮 Jocuri & Quiz</button><button data-page="fapte">⭐ Fapte Bune</button>
+</nav>
+<main>
+<section id="acasa" class="section active">
+<div class="card"><h2>📅 Bine ai venit, micule creștin!</h2><p id="today">Astăzi ne bucurăm de o nouă zi dăruită de Dumnezeu.</p><div class="warm"><b>Perioada liturgică:</b> Calendarul sărbătorilor este prezentat ca reper educativ; verifică datele în calendarul bisericesc al anului curent.<br><b>Sfatul zilei:</b> Fă o faptă bună pe ascuns, așa cum făcea Sfântul Nicolae!</div><button class="primary" onclick="speak('Postul este o vreme de pregătire prin rugăciune, răbdare, bunătate și fapte bune.')">🔊 Ce este postul?</button></div>
+<div class="card"><h3>🌟 Marile sărbători ortodoxe</h3><div class="grid"><div class="warm"><b>🎄 25 Decembrie — Nașterea Domnului</b><br>Pruncul Iisus Se naște în peștera din Betleem.</div><div class="warm"><b>💧 6 Ianuarie — Botezul Domnului</b><br>Domnul Iisus este botezat în râul Iordan.</div><div class="warm"><b>🌿 Duminica Floriilor</b><br>Intrarea Domnului în Ierusalim.</div><div class="warm"><b>🌅 Învierea Domnului</b><br>Cea mai mare sărbătoare a luminii și bucuriei.</div></div></div>
+</section>
+<section id="ghid" class="section">
+<div class="card"><h2>✝️ Cum facem Semnul Sfintei Cruci</h2><p>Împreunăm primele trei degete de la mâna dreaptă și strângem celelalte două în palmă.</p><div class="grid" id="cross"><div class="warm">1. La frunte<br>„În numele Tatălui”</div><div class="warm">2. La piept<br>„și al Fiului”</div><div class="warm">3. Umărul drept<br>„și al Sfântului”</div><div class="warm">4. Umărul stâng<br>„Duh. Amin!”</div></div><button class="primary" onclick="speak('Împreunează primele trei degete. La frunte: În numele Tatălui. La piept: și al Fiului. La umărul drept: și al Sfântului. La umărul stâng: Duh. Amin!')">▶️ Ascultă pașii</button></div>
+<div class="card"><h3>💬 Rugăciune cu propriile cuvinte</h3><div class="warm"><b>Rugăciune de mulțumire:</b><br>Doamne, Îți mulțumesc pentru familia mea, pentru prieteni și pentru toate darurile acestei zile. Amin!</div><div class="warm"><b>Rugăciune pentru iertare:</b><br>Doamne, Te rog să mă ierți când greșesc și să mă ajuți să fiu mai bun, mai blând și mai răbdător. Amin!</div></div>
+</section>
+<section id="rugaciuni" class="section"><div id="prayers"></div></section>
+<section id="povesti" class="section"><div id="stories"></div></section>
+<section id="biserica" class="section"><div class="card"><h2>⛪ În Sfânta Biserică</h2><p>Biserica este casa lui Dumnezeu, un loc plin de pace și lumină.</p><button class="primary" onclick="speak('Biserica este casa lui Dumnezeu. Icoanele ne amintesc de Mântuitorul, Maica Domnului și sfinți. Candela și lumânările simbolizează lumina lui Hristos. Clopotul ne cheamă la rugăciune.')">🔊 Ascultă ghidul</button><div class="grid"><div class="warm"><b>🖼️ Sfintele Icoane:</b> Ne arată chipul Mântuitorului, al Maicii Domnului și al Sfinților.</div><div class="warm"><b>🕯️ Candela și lumânarea:</b> Ne amintesc de lumina lui Hristos și de rugăciune.</div><div class="warm"><b>🚪 Sfântul Altar:</b> Locul cel mai sfânt din biserică.</div><div class="warm"><b>🔔 Clopotul:</b> Ne cheamă la Sfânta Liturghie.</div></div></div></section>
+<section id="colinde" class="section"><div id="carols"></div></section>
+<section id="jocuri" class="section"><div class="card"><h2>❓ Quiz: Micii cunoscători ai credinței</h2><div id="quiz"></div><p id="score" aria-live="polite"></p></div><div class="card"><h2>🧩 Joc de memorie</h2><p>Găsește toate cele 8 perechi!</p><div class="memory" id="memory"></div><button onclick="newMemory()">🔄 Amestecă din nou</button></div></section>
+<section id="fapte" class="section"><div class="card"><h2>⭐ Coșulețul meu cu Fapte Bune</h2><p>Bifează faptele bune făcute astăzi și aprinde o steluță de lumină!</p><div class="stars" id="stars">☆☆☆☆☆☆☆☆</div><div id="deeds"></div><p class="small">Progresul este păstrat doar în acest browser și pe acest dispozitiv.</p></div></section>
+</main>
+<script>
+const prayers=[
+['👼 Înger, îngerașul meu','Înger, îngerașul meu, ce mi te-a dat Dumnezeu, totdeauna fii cu mine și mă-nvață să fac bine! Eu sunt mic, tu fă-mă mare; eu sunt slab, tu fă-mă tare; în tot locul mă-nsoțește și de rele mă ferește! Amin.'],
+['🙏 Tatăl Nostru','Tatăl nostru, Care ești în ceruri, sfințească-se numele Tău, vie împărăția Ta, facă-se voia Ta, precum în cer, așa și pe pământ. Pâinea noastră cea de toate zilele dă-ne-o nouă astăzi, și ne iartă nouă greșelile noastre, precum și noi iertăm greșiților noștri. Și nu ne duce pe noi în ispită, ci ne izbăvește de cel viclean. Amin.'],
+['🌹 Născătoare de Dumnezeu, Fecioară','Născătoare de Dumnezeu, Fecioară, bucură-te! Ceea ce ești plină de har, Marie, Domnul este cu tine. Binecuvântată ești tu între femei și binecuvântat este rodul pântecelui tău, că ai născut pe Mântuitorul sufletelor noastre. Amin.'],
+['☀️ Rugăciunea de dimineață','Slavă Ție, Dumnezeul nostru, slavă Ție! Doamne, Îți mulțumesc pentru somnul liniștit și pentru această zi nouă. Binecuvântează pe părinții mei, pe frații mei și pe toți oamenii. Ajută-mă să fiu cuminte și bun. Amin.'],
+['🌙 Rugăciunea de seară','Doamne, Dumnezeul meu, Îți mulțumesc pentru toate darurile din ziua de astăzi. Iartă-mă dacă am greșit cu ceva. Trimite pe Îngerul Tău cel bun să mă păzească la somn, împreună cu părinții și cei dragi ai mei. Amin.'],
+['🍞 Rugăciune înainte de masă','Doamne, Dumnezeul nostru, binecuvântează mâncarea și băutura aceasta și pe cei ce s-au ostenit să o pregătească. Amin.'],
+['🍎 Rugăciune după masă','Îți mulțumim Ție, Hristoase, Dumnezeul nostru, că ne-ai săturat de bunătățile Tale cele pământești. Nu ne lipsi pe noi nici de cereasca Ta împărăție. Amin.'],
+['📚 Rugăciune la învățătură','Doamne, Iisuse Hristoase, luminează mintea și inima mea ca să înțeleg și să țin minte tot ce este bun și folositor. Dă-mi răbdare și bucurie la învățătură. Amin.']];
+const stories=[
+['🌍 Facerea Lumii','La început, Dumnezeu a creat lumina, cerul senin, apele, florile parfumate, soarele, luna, stelele, păsările și animalele. La urmă l-a creat pe om, ca să se bucure de toată această frumusețe și să o îngrijească cu dragoste.'],
+['🚢 Arca lui Noe','Noe a ascultat de Dumnezeu și a construit o corabie mare din lemn, numită arcă, în care au intrat familia lui și animalele. După ce ploaia s-a oprit, Dumnezeu a pus pe cer curcubeul, semn al iubirii și al păcii.'],
+['🌟 Nașterea Domnului la Betleem','Într-o noapte sfântă, Maica Domnului L-a născut pe Pruncul Iisus în Betleem și L-a culcat în iesle. Îngerii au cântat în cer, iar o stea strălucitoare i-a călăuzit pe păstori și pe magi.'],
+['🥖 Înmulțirea pâinilor și a peștilor','Un băiețel bun la suflet și-a împărțit cele cinci pâini și doi peștișori. Domnul Iisus le-a binecuvântat și s-au săturat mii de oameni!'],
+['🎁 Sfântul Nicolae, prietenul copiilor','Sfântul Ierarh Nicolae ajuta pe ascuns familiile sărace, lăsându-le daruri la fereastră fără să aștepte laude. El ne învață bunătatea și dărnicia.'],
+['🛡️ Sfântul Gheorghe și curajul','Sfântul Mare Mucenic Gheorghe ne arată cum credința în Dumnezeu ne dă curaj să biruim răutatea și să facem binele.']];
+const carols=[['⭐ Steaua sus răsare','Steaua sus răsare, ca o taină mare, steaua strălucește și lumii vestește! Că astăzi Curata, Preanevinovata, Fecioara Maria naște pe Mesia!'],['🎶 O, ce veste minunată!','O, ce veste minunată! În Betleem ni s-arată. Astăzi S-a născut Cel făr’ de-nceput, cum au zis prorocii.'],['🎄 Astăzi s-a născut Hristos','Astăzi S-a născut Hristos, Mesia chip luminos! Lăudați și cântați și vă bucurați!'],['🌅 Hristos a înviat','Hristos a înviat din morți, cu moartea pre moarte călcând, și celor din morminte viață dăruindu-le!']];
+const deeds=['Mi-am spus rugăciunea de dimineață','Am ascultat de părinți și bunici','Am împărțit jucăriile sau dulciurile cu alții','Am vorbit frumos și nu m-am certat','Mi-am strâns jucăriile și am făcut ordine','Am ajutat pe cineva la nevoie','Am mulțumit pentru masă','Mi-am spus rugăciunea de seară'];
+const questions=[['Cum începem orice rugăciune?',['Făcând Semnul Sfintei Cruci','Alergând prin cameră','Vorbind foarte repede'],0],['În ce oraș S-a născut Pruncul Iisus?',['Ierusalim','Betleem','Nazaret'],1],['Ce a pus Dumnezeu pe cer după potop?',['Un curcubeu','O cometă','Un nor negru'],0],['Cine ne ocrotește și ne îndeamnă să facem bine?',['Îngerul Păzitor','Un personaj din desene','Nimeni'],0],['Câte pâini și câți pești a oferit băiețelul?',['10 pâini','5 pâini și 2 pești','1 pâine'],1],['Ce sfânt este cunoscut pentru darurile făcute pe ascuns?',['Sfântul Nicolae','Sfântul Ilie','Sfântul Andrei'],0]];
+let audio=null,quizScore=0,answered=new Set(),flipped=[];
+function speak(text){stopAudio();if(!('speechSynthesis'in window)){document.getElementById('audio-status').textContent='Vocea browserului nu este disponibilă';return}const u=new SpeechSynthesisUtterance(text);u.lang='ro-RO';u.rate=.92;u.onend=()=>document.getElementById('audio-status').textContent='Pregătit – vocea browserului';speechSynthesis.speak(u);document.getElementById('audio-status').textContent='Redare voce browser';}
+function stopAudio(){if('speechSynthesis'in window)speechSynthesis.cancel();if(audio){audio.pause();audio=null}document.getElementById('audio-status').textContent='Oprit'}
+function toggleNight(){document.body.classList.toggle('night');localStorage.setItem('mco_night',document.body.classList.contains('night')?'1':'0')}
+function font(v){document.documentElement.style.setProperty('--scale',v===0?1:Math.max(.85,Math.min(1.3,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--scale')||1)+v)))}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(!b)return;document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));document.getElementById(b.dataset.page).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));window.scrollTo({top:0,behavior:'smooth'})});
+function cards(target,data,kind){document.getElementById(target).innerHTML=data.map(([title,body])=>'<article class="card"><h3>'+title+'</h3><div class="warm"></div><button class="primary">🔊 Ascultă</button></article>').join('');document.querySelectorAll('#'+target+' .card').forEach((el,i)=>{el.querySelector('.warm').textContent=data[i][1];el.querySelector('button').addEventListener('click',()=>speak(data[i][1]))})}
+cards('prayers',prayers);cards('stories',stories);cards('carols',carols);
+function renderDeeds(){let saved=JSON.parse(localStorage.getItem('mco_deeds')||'{}'),today=new Date().toLocaleDateString('en-CA');if(saved.date!==today)saved={date:today,items:[]};document.getElementById('deeds').innerHTML=deeds.map((d,i)=>'<label class="deed"><input type="checkbox" data-deed="'+i+'" '+(saved.items.includes(i)?'checked':'')+'><span>'+d+'</span></label>').join('');updateStars(saved.items.length)}
+function updateStars(n){document.getElementById('stars').textContent='⭐'.repeat(n)+'☆'.repeat(8-n)+' ('+n+'/8)'}
+document.getElementById('deeds').addEventListener('change',e=>{if(!e.target.matches('[data-deed]'))return;let today=new Date().toLocaleDateString('en-CA'),items=[...document.querySelectorAll('[data-deed]:checked')].map(x=>Number(x.dataset.deed));localStorage.setItem('mco_deeds',JSON.stringify({date:today,items}));updateStars(items.length)});
+function renderQuiz(){document.getElementById('quiz').innerHTML=questions.map((q,i)=>'<div class="quiz-item"><b>'+(i+1)+'. '+q[0]+'</b>'+q[1].map((o,j)=>'<button class="quiz-opt" data-q="'+i+'" data-a="'+j+'">'+o+'</button>').join('')+'</div>').join('')}
+document.getElementById('quiz').addEventListener('click',e=>{let b=e.target.closest('[data-q]');if(!b||answered.has(+b.dataset.q))return;let i=+b.dataset.q,ok=+b.dataset.a===questions[i][2];answered.add(i);b.classList.add(ok?'correct':'wrong');if(ok)quizScore++;document.querySelectorAll('[data-q="'+i+'"]').forEach(x=>x.disabled=true);document.getElementById('score').textContent='Răspunsuri corecte: '+quizScore+' / '+answered.size;if(answered.size===questions.length){let reset=document.createElement('button');reset.textContent='Reia quiz-ul';reset.onclick=()=>{quizScore=0;answered.clear();renderQuiz();document.getElementById('score').textContent=''};document.getElementById('quiz').append(reset)}});
+const symbols=['☦️','🕊️','🕯️','⛪','📖','🌟','🌿','👼'];
+function newMemory(){let deck=[...symbols,...symbols].sort(()=>Math.random()-.5);flipped=[];document.getElementById('memory').innerHTML=deck.map(s=>'<button class="mem" data-symbol="'+s+'">✝️</button>').join('')}
+document.getElementById('memory').addEventListener('click',e=>{let b=e.target.closest('.mem');if(!b||b.classList.contains('revealed')||b.classList.contains('matched')||flipped.length===2)return;b.textContent=b.dataset.symbol;b.classList.add('revealed');flipped.push(b);if(flipped.length===2){let [a,c]=flipped;if(a.dataset.symbol===c.dataset.symbol){a.classList.add('matched');c.classList.add('matched');flipped=[]}else setTimeout(()=>{[a,c].forEach(x=>{x.textContent='✝️';x.classList.remove('revealed')});flipped=[]},850)}});
+document.getElementById('today').textContent='Astăzi este '+new Intl.DateTimeFormat('ro-RO',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date())+'.';
+if(localStorage.getItem('mco_night')==='1')document.body.classList.add('night');
+renderDeeds();renderQuiz();newMemory();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
